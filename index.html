@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTM Duke 250 - Pure Streetfighter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff6b00;
+            --secondary-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --accent-color: #ff6b00;
+            --dark-bg: #0d0d0d;
+            --card-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 0.8s ease-in-out 2s forwards;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 107, 0, 0.3);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Scroll Dots Navigation */
+        .scroll-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 107, 0, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: transparent;
+        }
+
+        .dot.active {
+            background-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.6);
+            transform: scale(1.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            margin-top: 60px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(255, 107, 0, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 107, 0, 0.15) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+            animation: slideInDown 1s ease-out;
+            max-width: 900px;
+            padding: 3rem;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            color: #fff;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 107, 0, 0.1);
+            border-left: 3px solid var(--primary-color);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 0, 0.3);
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 107, 0, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(224, 224, 224, 0.9);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff8533;
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background-color: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.6);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gallery Section */
+        .gallery {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.05) 0%, transparent 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 4rem;
+            color: #fff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(0.8);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem 1.5rem;
+            color: white;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), #ff8533);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: rgba(224, 224, 224, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .feature-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 107, 0, 0.3);
+            padding-top: 1rem;
+        }
+
+        .feature-card.expanded .feature-details {
+            max-height: 200px;
+        }
+
+        /* Specifications Section */
+        .specifications {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .specs-table th {
+            background: linear-gradient(135deg, var(--primary-color), #ff8533);
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .specs-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 107, 0, 0.1);
+        }
+
+        .specs-table tr:hover {
+            background-color: rgba(255, 107, 0, 0.05);
+        }
+
+        .specs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .spec-category {
+            font-weight: 600;
+            color: var(--primary-color);
+            width: 30%;
+        }
+
+        /* Performance Section */
+        .performance {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .performance-item {
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .performance-label {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 107, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), #ff8533);
+            border-radius: 10px;
+            width: 0;
+            animation: fillProgress 1.5s ease-out forwards;
+        }
+
+        @keyframes fillProgress {
+            to {
+                width: var(--progress-width);
+            }
+        }
+
+        .performance-value {
+            text-align: right;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Footer Section */
+        .footer {
+            padding: 3rem 2rem;
+            background: #000;
+            border-top: 1px solid rgba(255, 107, 0, 0.2);
+            text-align: center;
+            color: rgba(224, 224, 224, 0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content .tagline {
+                font-size: 1.2rem;
+            }
+
+            .hero-content .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .scroll-dots {
+                display: none;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">KTM Duke 250</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#specs">Specs</a></li>
+                <li><a href="#performance">Performance</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Scroll Dots -->
+    <div class="scroll-dots">
+        <div class="dot active" data-section="hero"></div>
+        <div class="dot" data-section="gallery"></div>
+        <div class="dot" data-section="features"></div>
+        <div class="dot" data-section="specs"></div>
+        <div class="dot" data-section="performance"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="tagline">READY TO RACE</div>
+            <h1>Pure Streetfighter</h1>
+            <p class="subtitle">FEEL THE POWER. EXPERIENCE THE THRILL.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">31 BHP</div>
+                    <div class="stat-label">Power Output</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">167 kg</div>
+                    <div class="stat-label">Dry Weight</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">13.5L</div>
+                    <div class="stat-label">Fuel Tank</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">View Price</button>
+                <button class="btn btn-secondary">Book Test Ride</button>
+                <button class="btn btn-secondary">Compare Bikes</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid" id="galleryContainer"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="section-title">Premium Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>TFT Display</h3>
+                <p>Immersive 5-inch TFT display with smartphone connectivity and turn-by-turn navigation.</p>
+                <div class="feature-details">Advanced diagnostics, call notifications, and real-time performance metrics at your fingertips.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Supermoto ABS</h3>
+                <p>Cornering ABS with multiple riding modes for enhanced braking control and stability.</p>
+                <div class="feature-details">Adjustable ABS modes including track mode for maximum performance and safety in all conditions.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏍️</div>
+                <h3>WP Suspension</h3>
+                <p>Premium WP XPlor suspension with adjustable preload for superior handling and comfort.</p>
+                <div class="feature-details">Specially tuned for aggressive riding while maintaining comfort during daily commutes.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>LED Lighting</h3>
+                <p>Full LED lighting package with adaptive daytime running lights for maximum visibility.</p>
+                <div class="feature-details">Bright LED headlight and taillights ensure visibility in all riding conditions and weather.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Lightweight Frame</h3>
+                <p>Aluminum trellis frame designed for optimal stiffness and minimal weight for agility.</p>
+                <div class="feature-details">Engineered for quick turn-in and incredible maneuverability on both streets and tracks.</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Slipper Clutch</h3>
+                <p>Advanced assist and slipper clutch prevents wheel lock-up during aggressive downshifts.</p>
+                <div class="feature-details">Smoother deceleration and increased control during trail-braking and performance riding.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications Section -->
+    <section id="specs" class="specifications">
+        <h2 class="section-title">Full Specifications</h2>
+        <table class="specs-table">
+            <thead>
+                <tr>
+                    <th colspan="3">COMPLETE TECHNICAL SPECIFICATIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="spec-category">Engine</td>
+                    <td>Single Cylinder, Liquid Cooled</td>
+                    <td>Type</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Displacement</td>
+                    <td>249cc</td>
+                    <td>Capacity</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Power</td>
+                    <td>31 BHP @ 8000 RPM</td>
+                    <td>Max Output</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Torque</td>
+                    <td>24 Nm @ 6500 RPM</td>
+                    <td>Max Torque</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Transmission</td>
+                    <td>6-Speed Manual with Slipper Clutch</td>
+                    <td>Gearbox</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Starting</td>
+                    <td>Electric Start</td>
+                    <td>Ignition</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Dry Weight</td>
+                    <td>167 kg</td>
+                    <td>Curb Weight</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Fuel Tank</td>
+                    <td>13.5L</td>
+                    <td>Capacity</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Brakes - Front</td>
+                    <td>320mm Disc, 4-Piston Caliper, ABS</td>
+                    <td>Type</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Brakes - Rear</td>
+                    <td>230mm Disc, 1-Piston Caliper, ABS</td>
+                    <td>Type</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Front Tyre</td>
+                    <td>110/70 R17</td>
+                    <td>Size</td>
+                </tr>
+                <tr>
+                    <td class="spec-category">Rear Tyre</td>
+                    <td>150/60 R17</td>
+                    <td>Size</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Performance Section -->
+    <section id="performance" class="performance">
+        <h2 class="section-title">Performance Metrics</h2>
+        <div class="performance-grid">
+            <div class="performance-item">
+                <div class="performance-label">Speed</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="--progress-width: 85%;"></div>
+                </div>
+                <div class="performance-value">180+ km/h</div>
+            </div>
+
+            <div class="performance-item">
+                <div class="performance-label">Power</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="--progress-width: 78%;"></div>
+                </div>
+                <div class="performance-value">31 BHP</div>
+            </div>
+
+            <div class="performance-item">
+                <div class="performance-label">Handling</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="--progress-width: 92%;"></div>
+                </div>
+                <div class="performance-value">Premium</div>
+            </div>
+
+            <div class="performance-item">
+                <div class="performance-label">Mileage</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="--progress-width: 88%;"></div>
+                </div>
+                <div class="performance-value">35 km/l</div>
+            </div>
+
+            <div class="performance-item">
+                <div class="performance-label">Acceleration</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="--progress-width: 82%;"></div>
+                </div>
+                <div class="performance-value">Quick</div>
+            </div>
+
+            <div class="performance-item">
+                <div class="performance-label">Braking</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="--progress-width: 90%;"></div>
+                </div>
+                <div class="performance-value">ABS Safe</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 KTM Duke 250. All rights reserved. | Premium Streetfighter Experience</p>
+    </footer>
+
+    <script>
+        /* ============================================
+           IMAGE CONFIGURATION SECTION
+           EDIT IMAGE PATHS HERE EASILY
+           ============================================ */
+        const IMAGE_CONFIG = {
+            // Hero background image (first gallery image used as hero background)
+            heroBg: {
+                src: 'https://www.ktmindia.com/-/media/images/ktm/ktm-bikes/naked-bike/ktm-gen-250-duke-2024/250-duke-new/banner/250web.webp',
+                fallback: 'https://via.placeholder.com/1920x1080/ff6b00/000?text=KTM+Duke+250'
+            },
+            
+            // Gallery section images (removed duplicates, now 5 unique images)
+            gallery: [
+                {
+                    src: 'https://cdn.bikedekho.com/processedimages/ktm/2024-250-duke/source/2024-250-duke69a582ad9a0c3.jpg',
+                    alt: 'Duke 250 Front View',
+                    title: 'LED Lighting',
+                    description: 'State-of-the-art full LED lighting package',
+                    fallback: 'https://via.placeholder.com/600x450/ff6b00/000?text=Duke+250+View+2'
+                },
+                {
+                    src: 'https://cdn.bikedekho.com/processedimages/ktm/2024-250-duke/source/2024-250-duke69a582ae240cc.jpg',
+                    alt: 'Duke 250 Rear View',
+                    title: 'Premium Build',
+                    description: 'Lightweight aluminum trellis frame design',
+                    fallback: 'https://via.placeholder.com/600x450/ff6b00/000?text=Duke+250+View+3'
+                },
+                {
+                    src: 'https://cdn.bikedekho.com/processedimages/ktm/2024-250-duke/source/2024-250-duke69a582aaa6db0.jpg',
+                    alt: 'Duke 250 Detail',
+                    title: 'Performance Details',
+                    description: 'WP suspension and advanced brake system',
+                    fallback: 'https://via.placeholder.com/600x450/ff6b00/000?text=Duke+250+View+4'
+                },
+                {
+                    src: 'images/duke-250-5.jpg',
+                    alt: 'Duke 250 Action',
+                    title: 'Dynamic Performance',
+                    description: 'Built for speed and agility on any terrain',
+                    fallback: 'https://via.placeholder.com/600x450/ff6b00/000?text=Duke+250+View+5'
+                },
+                {
+                    src: 'images/duke-250-6.jpg',
+                    alt: 'Duke 250 Night',
+                    title: 'Ultimate Streetfighter',
+                    description: 'Where style meets performance',
+                    fallback: 'https://via.placeholder.com/600x450/ff6b00/000?text=Duke+250+View+6'
+                }
+            ]
+        };
+
+        /* ============================================
+           QUICK REFERENCE: HOW TO UPDATE IMAGES
+           ============================================
+           
+           1. HERO IMAGE:
+              Change the src value, e.g.:
+              src: 'images/my-custom-hero.jpg'
+              src: 'https://example.com/duke.jpg'
+           
+           2. GALLERY IMAGES:
+              Update each src in the gallery array:
+              src: 'images/my-gallery-1.jpg'
+           
+           3. FALLBACK IMAGES (shows if image not found):
+              Update fallback URLs to custom placeholders
+              
+           4. SUPPORTED PATHS:
+              - Local: 'images/photo.jpg'
+              - Relative: '../assets/photo.jpg'
+              - URL: 'https://example.com/photo.jpg'
+              
+        ============================================ */
+
+        // Initialize hero background image
+        function initHeroBackground() {
+            const heroSection = document.getElementById('hero');
+            const config = IMAGE_CONFIG.heroBg;
+            
+            const img = new Image();
+            img.onload = () => {
+                heroSection.style.backgroundImage = `url('${config.src}')`;
+            };
+            img.onerror = () => {
+                console.warn(`Hero background image failed to load: ${config.src}`);
+                heroSection.style.backgroundImage = `url('${config.fallback}')`;
+            };
+            img.src = config.src;
+        }
+
+        // Initialize gallery images
+        function initGallery() {
+            const galleryContainer = document.getElementById('galleryContainer');
+            
+            IMAGE_CONFIG.gallery.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = item.alt;
+                img.onerror = () => {
+                    console.warn(`Gallery image ${index + 1} failed to load: ${item.src}`);
+                    img.src = item.fallback;
+                };
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'gallery-overlay';
+                overlay.innerHTML = `
+                    <h3>${item.title}</h3>
+                    <p>${item.description}</p>
+                `;
+                
+                galleryItem.appendChild(img);
+                galleryItem.appendChild(overlay);
+                galleryContainer.appendChild(galleryItem);
+            });
+        }
+
+        // Scroll dots functionality
+        const dots = document.querySelectorAll('.dot');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('data-section') === current) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll dots click navigation
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const section = document.getElementById(dot.getAttribute('data-section'));
+                section.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Feature cards expand/collapse
+        const featureCards = document.querySelectorAll('.feature-card');
+        featureCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('expanded');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Button interactions
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert(`Action: ${this.textContent}`);
+            });
+        });
+
+        // Initialize everything
+        window.addEventListener('DOMContentLoaded', () => {
+            initHeroBackground();
+            initGallery();
+        });
+
+        // Also run on page load in case DOMContentLoaded already fired
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                initHeroBackground();
+                initGallery();
+            });
+        } else {
+            initHeroBackground();
+            initGallery();
+        }
+    </script>
+</body>
+</html>
